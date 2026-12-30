@@ -5,18 +5,23 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Message;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.util.Arrays;
@@ -31,6 +36,7 @@ public class MainActivity extends Activity {
             Arrays.asList("https", "http", "whatsapp", "tel", "mailto")
     );
 
+    private FrameLayout rootLayout;
     private WebView webView;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -38,9 +44,27 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        int darkBg = Color.parseColor("#0A0F1A");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            getWindow().setStatusBarColor(Color.parseColor("#0A0F1A"));
-            getWindow().setNavigationBarColor(Color.parseColor("#0A0F1A"));
+            getWindow().setStatusBarColor(darkBg);
+            getWindow().setNavigationBarColor(darkBg);
+        }
+
+        // Keep status/navigation bar icons bright white on the dark #0A0F1A bar
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController ctrl = getWindow().getInsetsController();
+            if (ctrl != null) {
+                ctrl.setSystemBarsAppearance(
+                        0,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+                );
+            }
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            View decor = getWindow().getDecorView();
+            decor.setSystemUiVisibility(
+                    decor.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            );
         }
 
         // Disable remote WebView inspection in production builds
@@ -48,9 +72,47 @@ public class MainActivity extends Activity {
             WebView.setWebContentsDebuggingEnabled(false);
         }
 
+        // Root container pads WebView cleanly away from status bar, notches/cutouts, nav bar, and IME keyboard
+        rootLayout = new FrameLayout(this);
+        rootLayout.setBackgroundColor(darkBg);
+        rootLayout.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        ));
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH) {
+            rootLayout.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        Insets sys = insets.getInsets(
+                                WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                        );
+                        Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                        int bottom = Math.max(sys.bottom, ime.bottom);
+                        v.setPadding(sys.left, sys.top, sys.right, bottom);
+                        return WindowInsets.CONSUMED;
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                        v.setPadding(
+                                insets.getSystemWindowInsetLeft(),
+                                insets.getSystemWindowInsetTop(),
+                                insets.getSystemWindowInsetRight(),
+                                insets.getSystemWindowInsetBottom()
+                        );
+                        return insets.consumeSystemWindowInsets();
+                    }
+                    return insets;
+                }
+            });
+        }
+
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#0A0F1A"));
+        webView.setBackgroundColor(darkBg);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.setLayoutParams(new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -120,11 +182,24 @@ public class MainActivity extends Activity {
             }
         });
 
-        setContentView(webView);
+        rootLayout.addView(webView);
+        setContentView(rootLayout);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH) {
+            rootLayout.requestApplyInsets();
+        }
+
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(START_URL);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (rootLayout != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT_WATCH) {
+            rootLayout.requestApplyInsets();
         }
     }
 
@@ -138,7 +213,7 @@ public class MainActivity extends Activity {
             return !url.startsWith(LOCAL_PREFIX);
         }
 
-        // Strict external scheme allowlist to prevent intent/javascript abuse
+        // Strict external scheme allowlist
         if (!ALLOWED_EXTERNAL_SCHEMES.contains(scheme)) {
             return true;
         }

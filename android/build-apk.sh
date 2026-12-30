@@ -8,7 +8,7 @@ BUILD_DIR="$ANDROID_DIR/build"
 SDK_DIR="${ANDROID_HOME:-/opt/android-sdk}"
 BUILD_TOOLS="${SDK_DIR}/build-tools/35.0.0"
 PLATFORM_JAR="${SDK_DIR}/platforms/android-35/android.jar"
-OUT_APK="$ROOT_DIR/dist/Al-Abraj-Telecom-v1.1.0.apk"
+OUT_APK="$ROOT_DIR/dist/Al-Abraj-Telecom-v1.2.0.apk"
 
 # يُمرَّر مسار مفتاح التوقيع وكلمة المرور عبر متغيرات البيئة لعدم حفظ الأسرار داخل المستودع
 KEYSTORE="${ALABRAJ_KEYSTORE:-}"

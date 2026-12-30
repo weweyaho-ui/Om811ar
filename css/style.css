@@ -130,6 +130,7 @@ a {
   color: var(--text-inverse-muted);
   font-size: 12.5px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: env(safe-area-inset-top);
 }
 
 .topbar-inner {
