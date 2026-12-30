@@ -1,0 +1,13 @@
+android/build/
+dist/
+*.keystore
+*.jks
+.DS_Store
+Thumbs.db
+
+# ملفات لوحة المالك الخاصة (تُحفظ خارج المستودع العام)
+admin.html
+css/admin.css
+js/admin.js
+alabraj-owner-admin/
+alabraj-owner-admin.zip

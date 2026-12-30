@@ -1,0 +1,26 @@
+{
+  "name": "الأبراج تيليكوم | متجر إلكتروني جملة ومفرد",
+  "short_name": "الأبراج تيليكوم",
+  "description": "متجر الأبراج تيليكوم — حضرموت، القطن، الخط السريع. تسوق الهواتف والسماعات والساعات الذكية وأتمم طلبك عبر واتساب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A0F1A",
+  "theme_color": "#0A0F1A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

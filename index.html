@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>الأبراج تيليكوم | حضرموت، القطن، الخط السريع — اطلب عبر واتساب</title>
+  <meta name="description" content="متجر الأبراج تيليكوم — حضرموت، القطن، الخط السريع: تسوق الهواتف الذكية والسماعات والساعات الذكية وباقات الجملة، وأتمم طلبك مباشرة عبر واتساب.">
+    <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; media-src 'self' https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self' https://wa.me;">
+  <meta name="theme-color" content="#0A0F1A">
+  <link rel="icon" type="image/png" href="./assets/images/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/images/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- الشريط العلوي للمعلومات والإعدادات -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-promo" id="shippingBanner">حضرموت، القطن، الخط السريع • توصيل سريع للمحافظات • شحن مجاني للطلبات فوق $100</div>
+      <div class="topbar-controls">
+        <select id="citySelector" class="topbar-select" aria-label="اختر مدينة التوصيل"></select>
+        <select id="currencySelector" class="topbar-select" aria-label="اختر العملة">
+          <option value="USD">USD ($)</option>
+          <option value="SAR">SAR (ر.س)</option>
+          <option value="YER">YER (ر.ي)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- الترويسة الرئيسية المثبتة -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand" id="brandHomeBtn">
+        <div class="brand-mark">
+          <img src="./assets/images/icon-192.png" alt="شعار الأبراج تيليكوم">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="headerBrandName">الأبراج <span>تيليكوم</span></span>
+          <span class="brand-sub" id="headerBrandSub">حضرموت • القطن • الخط السريع</span>
+        </div>
+      </a>
+
+      <!-- شريط البحث الذكي -->
+      <div class="search-wrap">
+        <form class="search-bar" id="searchForm" autocomplete="off">
+          <select id="searchCategory" class="search-cat" aria-label="تحديد القسم للبحث"></select>
+          <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن هاتف، سماعات، ساعة أو جملة..." aria-label="البحث عن منتج">
+          <button type="button" class="search-clear" id="searchClear" aria-label="مسح البحث">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <button type="submit" class="search-submit" aria-label="بحث">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>بحث</span>
+          </button>
+        </form>
+        <div class="search-suggestions" id="searchSuggestions" role="listbox"></div>
+      </div>
+
+      <!-- أزرار الإجراءات -->
+      <div class="header-actions">
+        <button type="button" class="h-action" id="openOrdersBtn" aria-label="طلباتي السابقة">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <span class="h-action-label">
+            <span class="h-action-sub">السجل</span>
+            <span>طلباتي</span>
+          </span>
+        </button>
+
+        <button type="button" class="h-action" id="openWishlistBtn" aria-label="المفضلة">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="h-badge" id="wishCount">0</span>
+          <span class="h-action-label">
+            <span class="h-action-sub">المحفوظات</span>
+            <span>المفضلة</span>
+          </span>
+        </button>
+
+        <button type="button" class="h-action h-cart" id="openCartBtn" aria-label="سلة التسوق">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="h-badge" id="cartCount">0</span>
+          <span class="h-action-label">
+            <span class="h-action-sub" id="cartHeaderSubtotal">$0.00</span>
+            <span>السلة</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط الأقسام السريع -->
+    <nav class="cat-nav" aria-label="الأقسام الرئيسية">
+      <div class="container cat-nav-inner" id="catNavPills"></div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- القسم الترويجي الرئيسي (Hero Carousel) + بطاقات الاختصار -->
+    <section class="hero-grid" aria-label="العروض الرئيسية">
+      <div class="hero-slider" id="heroSlider">
+        <article class="hero-slide active">
+          <img src="./assets/images/hero-electronics.jpg" alt="تشكيلة الهواتف والسماعات والساعات الذكية">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-tag">عروض الموسم • مفرد وجملة</span>
+            <h1 class="hero-title">تسوق التقنية الحديثة بأفضل سعر — واطلب مباشرة عبر واتساب</h1>
+            <p class="hero-desc">تصفح أحدث الهواتف الذكية والسماعات اللاسلكية والساعات الأصلية بأسعار منافسة مع خيارات الدفع عند الاستلام أو التحويل عبر فريق المبيعات.</p>
+            <div class="hero-actions">
+              <a href="#catalogSection" class="btn btn-primary">تصفح المنتجات الآن</a>
+              <button type="button" class="btn btn-wa" id="heroWaBtn">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>تواصل عبر واتساب</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <img src="./assets/images/hero-wholesale.jpg" alt="شحن الجملة وتجهيز المتاجر">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-tag">قسم التجار والموزعين</span>
+            <h2 class="hero-title">أسعار جملة متدرجة وشحن آمن لجميع المحافظات</h2>
+            <p class="hero-desc">كلما زادت الكمية انخفض سعر القطعة تلقائياً في السلة. اطلب تسعيرة خاصة لمحلك أو مشروعك وتأكد من التوفر خلال دقائق.</p>
+            <div class="hero-actions">
+              <a href="#rfqSection" class="btn btn-primary">اطلب عرض سعر جملة</a>
+              <button type="button" class="btn btn-glass" data-filter-cat="wholesale">باقات الجملة</button>
+            </div>
+          </div>
+        </article>
+
+        <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="الشريحة السابقة">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="hero-arrow next" id="heroNext" aria-label="الشريحة التالية">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="hero-dots" id="heroDots">
+          <button type="button" class="hero-dot active" aria-label="شريحة 1"></button>
+          <button type="button" class="hero-dot" aria-label="شريحة 2"></button>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="side-card side-card-dark">
+          <div>
+            <h3 class="side-card-title">شراء فوري بدون تعقيد</h3>
+            <p class="side-card-text">لا حاجة لإدخال بطاقتك البنكية على الإنترنت. أضف منتجاتك للسلة وأرسل الفاتورة مباشرة إلى واتساب المتجر.</p>
+          </div>
+          <div class="side-mini-stats">
+            <div class="mini-stat">
+              <strong>+12</strong>
+              <span>منتج متوفر</span>
+            </div>
+            <div class="mini-stat">
+              <strong>24 ساعة</strong>
+              <span>تجهيز الطلب</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-wa btn-sm btn-full" id="sideWaBtn">ابدأ محادثة الطلب الآن</button>
+        </div>
+
+        <div class="side-card">
+          <div>
+            <h3 class="side-card-title">عروض الجملة والباقات</h3>
+            <p class="side-card-text">وفّر حتى 28% عند طلب 3 قطع أو أكثر أو اختيار باقات التوفير الجاهزة للمحلات والهدايا.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm btn-full" id="sideWholesaleBtn">استعرض أسعار الجملة</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- بطاقات الأقسام المصورة -->
+    <section class="section" aria-label="تسوق حسب القسم">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <h2 class="section-title">تسوق حسب القسم</h2>
+          <span class="section-subtitle">اختر القسم المطلوب لتصفية المنتجات فوراً</span>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryTiles"></div>
+    </section>
+
+    <!-- قسم عروض البرق اليومية مع عداد تنازلي -->
+    <section class="section flash-box" aria-label="عروض البرق اليومية">
+      <div class="flash-head">
+        <div class="section-title-wrap">
+          <span class="flash-badge">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            عروض البرق اليومية
+          </span>
+          <span class="section-subtitle">خصومات لفترة محدودة حتى نفاد الكمية</span>
+        </div>
+        <div class="countdown" id="flashCountdown" aria-label="الوقت المتبقي للعرض">
+          <span class="cd-unit" id="cdHours">07</span>
+          <span class="cd-sep">:</span>
+          <span class="cd-unit" id="cdMins">59</span>
+          <span class="cd-sep">:</span>
+          <span class="cd-unit" id="cdSecs">59</span>
+        </div>
+      </div>
+      <div class="flash-row" id="flashGrid"></div>
+    </section>
+
+    <!-- الكتالوج الرئيسي للمنتجات -->
+    <section class="section" id="catalogSection" aria-label="جميع المنتجات">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <h2 class="section-title" id="catalogHeading">جميع المنتجات</h2>
+          <span class="section-subtitle" id="catalogCount">12 منتج</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button type="button" class="chip-toggle" id="filterFast">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            توصيل سريع
+          </button>
+          <button type="button" class="chip-toggle" id="filterDiscount">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg>
+            تخفيضات فقط
+          </button>
+          <button type="button" class="chip-toggle" id="filterBulk">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            متاح جملة
+          </button>
+          <button type="button" class="chip-toggle" id="resetFiltersBtn" style="display:none;">إعادة ضبط</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sortSelect">ترتيب حسب:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">الأكثر مبيعاً وتميزاً</option>
+            <option value="price-asc">السعر: من الأقل للأعلى</option>
+            <option value="price-desc">السعر: من الأعلى للأقل</option>
+            <option value="rating">الأعلى تقييماً</option>
+            <option value="discount">أعلى نسبة خصم</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- قسم طلب عرض سعر جملة (مستوحى من نماذج B2B العالمية) -->
+    <section class="section rfq-banner" id="rfqSection" aria-label="طلبات الجملة والاستيراد">
+      <div class="rfq-copy">
+        <h2>هل لديك محل أو تبحث عن كميات جملة؟</h2>
+        <p>أرسل قائمة المنتجات والكمية المطلوبة وسنجهز لك أفضل عرض سعر شامل التغليف والشحن عبر الواتساب مباشرة دون وسطاء.</p>
+        <div class="rfq-points">
+          <div class="rfq-point">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            خصومات حقيقية للكميات
+          </div>
+          <div class="rfq-point">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            فحص قبل الشحن والتغليف
+          </div>
+          <div class="rfq-point">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            توريد مستمر لأصحاب المتاجر
+          </div>
+          <div class="rfq-point">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            رد سريع عبر واتساب المبيعات
+          </div>
+        </div>
+      </div>
+
+      <form class="rfq-form" id="rfqForm">
+        <h3>طلب تسعيرة سريعة عبر واتساب</h3>
+        <div class="form-row">
+          <div class="field">
+            <label for="rfqName">اسمك / اسم المحل</label>
+            <input type="text" id="rfqName" placeholder="مثال: متجر النور للإلكترونيات" required>
+          </div>
+          <div class="field">
+            <label for="rfqCity">المدينة / المحافظة</label>
+            <input type="text" id="rfqCity" placeholder="مثال: صنعاء / عدن" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="rfqProduct">المنتج المطلوب</label>
+            <input type="text" id="rfqProduct" placeholder="مثال: سماعات ANC أو ساعات ذكية" required>
+          </div>
+          <div class="field">
+            <label for="rfqQty">الكمية التقريبية</label>
+            <input type="number" id="rfqQty" min="2" value="10" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rfqNotes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="rfqNotes" rows="2" placeholder="الألوان المفضلة أو موعد الاستلام المطلوب..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-wa btn-full">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>إرسال طلب التسعيرة على واتساب</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- مميزات المتجر والثقة -->
+    <section class="section trust-grid" aria-label="مميزات التسوق">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div>
+          <h3>إتمام الطلب عبر واتساب</h3>
+          <p>تواصل مباشر مع البائع لتأكيد التوفر واللون وتفاصيل التوصيل قبل الدفع.</p>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div>
+          <h3>شحن سريع لجميع المناطق</h3>
+          <p>توصيل مرن داخل المدن الرئيسية وشحن آمن عبر شركات النقل للمحافظات.</p>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <h3>فحص وضمان الجودة</h3>
+          <p>يتم فحص جميع الأجهزة والإكسسوارات بدقة قبل التغليف وإرسالها للعميل.</p>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <h3>تسعير مرن مفرد وجملة</h3>
+          <p>احصل على سعر الجملة تلقائياً عند زيادة الكمية في سلة التسوق.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 id="footerBrandTitle">الأبراج تيليكوم | Al-Abraj Telecom</h4>
+        <p id="footerTagline">وجهتك التقنية في حضرموت (القطن — الخط السريع) للهواتف والسماعات والساعات الذكية بأسعار المفرد والجملة، مع الطلب الفوري والتنسيق عبر واتساب.</p>
+        <p style="margin-top:10px;color:#dbeafe;font-weight:700;" id="footerHours">يومياً من 9 صباحاً حتى 11 مساءً • حضرموت، القطن، الخط السريع</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>الأقسام السريعة</h4>
+        <ul class="footer-links" id="footerCatLinks"></ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدمات العملاء</h4>
+        <ul class="footer-links">
+          <li><button type="button" id="footerOrdersLink">سجل طلباتي السابقة</button></li>
+          <li><button type="button" id="footerWishLink">قائمة المفضلة</button></li>
+          <li><button type="button" id="footerCartLink">سلة التسوق</button></li>
+          <li><a href="#rfqSection">طلب عرض سعر جملة</a></li>
+          <li><a href="./privacy.html#privacy">سياسة الخصوصية</a></li>
+          <li><a href="./privacy.html#terms">الشروط والأحكام</a></li>
+          <li><a href="./privacy.html#returns">الاستبدال والضمان</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل مباشر</h4>
+        <p id="footerWaDisplay" dir="ltr" style="text-align:right;font-weight:700;color:#fff;margin-bottom:10px;">+967 774 766 461</p>
+        <button type="button" class="btn btn-wa btn-sm" id="footerWaBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>مراسلة واتساب</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span id="footerCopyright">© 2026 الأبراج تيليكوم (Al-Abraj Telecom). جميع الحقوق محفوظة.</span>
+      <span>هوية مستقلة بالكامل • تُؤكَّد الأسعار والتوفر والضمان عبر واتساب قبل الدفع • <a href="./privacy.html" style="color:#60a5fa;text-decoration:underline;">الخصوصية والشروط</a></span>
+    </div>
+  </footer>
+
+  <!-- زر واتساب العائم (سطح المكتب) -->
+  <button type="button" class="wa-fab" id="waFab" aria-label="تواصل عبر واتساب">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>اطلب عبر واتساب</span>
+  </button>
+
+  <!-- شريط التنقل السفلي للهواتف -->
+  <nav class="mobile-nav" aria-label="التنقل السفلي">
+    <button type="button" class="m-nav-btn active" id="mNavHome">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="m-nav-btn" id="mNavCatalog">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>الأقسام</span>
+    </button>
+    <button type="button" class="m-nav-btn" id="mNavWish">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="m-badge" id="mWishCount">0</span>
+      <span>المفضلة</span>
+    </button>
+    <button type="button" class="m-nav-btn" id="mNavCart">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="m-badge" id="mCartCount">0</span>
+      <span>السلة</span>
+    </button>
+    <button type="button" class="m-nav-btn wa-accent" id="mNavWa">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>واتساب</span>
+    </button>
+  </nav>
+
+  <!-- الخلفية المعتمة للنوافذ والأدراج -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- درج سلة التسوق وإتمام الطلب عبر واتساب -->
+  <aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-head">
+      <h3>
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        سلة التسوق (<span id="drawerCartCount">0</span>)
+      </h3>
+      <button type="button" class="close-btn" data-close-all aria-label="إغلاق">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartBody"></div>
+
+    <div class="drawer-foot" id="cartFooter">
+      <div class="summary-line"><span>المجموع الفرعي</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div class="summary-line"><span>التوصيل التقديري</span><strong id="cartShipping">$0.00</strong></div>
+      <div class="summary-line summary-total"><span>الإجمالي التقديري</span><span id="cartTotal">$0.00</span></div>
+      <button type="button" class="btn btn-wa btn-full" id="checkoutWaBtn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>إرسال الطلب عبر واتساب</span>
+      </button>
+      <button type="button" class="btn btn-outline btn-sm btn-full" id="copyOrderBtn">نسخ نص الطلب الاحتياطي</button>
+    </div>
+  </aside>
+
+  <!-- درج المفضلة -->
+  <aside class="drawer" id="wishlistDrawer" aria-label="قائمة المفضلة">
+    <div class="drawer-head">
+      <h3>
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        المفضلة
+      </h3>
+      <button type="button" class="close-btn" data-close-all aria-label="إغلاق">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistBody"></div>
+  </aside>
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="pdModalTitle">تفاصيل المنتج</h3>
+        <button type="button" class="close-btn" data-close-all aria-label="إغلاق">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة سجل الطلبات السابقة -->
+  <div class="modal" id="ordersModal" role="dialog" aria-modal="true" aria-label="طلباتي السابقة">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h3>سجل طلباتي السابقة</h3>
+        <button type="button" class="close-btn" data-close-all aria-label="إغلاق">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="ordersModalBody"></div>
+    </div>
+  </div>
+
+  <!-- إشعارات منبثقة خفيفة -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/products.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
